@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ThisIsExample</string>
+    <string name="txtsaludo">Bienvenido</string>
+    <string name="btmregister">Registrarse</string>
+    <string name="txtname">Nombre(s)</string>
+    <string name="txtlastname">Apellidos</string>
+    <string name="txtphone">Numero de telefono</string>
+    <string name="txtemail">Correo</string>
+    <string name="txtpassword">Contraseña</string>
+</resources>
