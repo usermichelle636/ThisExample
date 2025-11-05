@@ -12,6 +12,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ThisIsExample">
         <activity
+            android:name=".menu"
+            android:exported="false"
+            android:label="@string/title_activity_menu"
+            android:theme="@style/Theme.ThisIsExample.NoActionBar" />
+        <activity
+            android:name=".Login"
+            android:exported="false" />
+        <activity
+            android:name=".Register"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
