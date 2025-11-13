@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <!-- Paleta De Colores -->
     <color name="white">#FFFFFFFF</color>
-    <color name="tinto">#731D3C</color>
+    <color name="black">#FF000000</color>
+    <color name="green">#235B4E</color>
+    <color name="carmesi">#9F2241</color>
+    <color name="beige">#DDC9A3</color>
+    <color name="grey">#98989A</color>
+
+    <color name="black_carmesi">#691C32</color>
+    <color name="black_green">#10312B</color>
+    <color name="black_beige">#BC955C</color>
+    <color name="black_grey">#6F7271</color>
 </resources>

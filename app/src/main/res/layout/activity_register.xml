@@ -8,29 +8,53 @@
     tools:context=".Register">
 
 
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include
+            android:id="@+id/toolbar"
+            layout="@layout/toolbar" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/toolbar">
+        </ScrollView>
+
+    </RelativeLayout>
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:contentDescription="@string/logo"
+        android:src="@drawable/imagen_sinaloalogo"/>
+
+
     <TextView
         android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/btmregister"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="35sp"
         android:textStyle="bold"
         android:typeface="monospace"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="150dp"
+        app:itemTextColor="@color/beige"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <EditText
         android:id="@+id/etname"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
+        android:textAlignment="center"
+        android:minHeight="50dp"
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="50dp"
         android:hint="@string/txtname"
         android:inputType="text"
         app:layout_constraintEnd_toEndOf="parent"
@@ -42,11 +66,12 @@
         android:id="@+id/etlastname"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
+        android:textAlignment="center"
+        android:minHeight="50dp"
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="30dp"
         android:hint="@string/txtlastname"
         android:inputType="text"
         app:layout_constraintEnd_toEndOf="parent"
@@ -58,11 +83,12 @@
         android:id="@+id/etphone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
+        android:textAlignment="center"
+        android:minHeight="50dp"
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="30dp"
         android:hint="@string/txtphone"
         android:inputType="phone"
         app:layout_constraintEnd_toEndOf="parent"
@@ -74,12 +100,13 @@
         android:id="@+id/etemail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textAlignment="center"
         android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="30dp"
         android:autoLink="email"
         android:hint="@string/txtemail"
         android:inputType="textEmailAddress"
-        android:minHeight="48dp"
+        android:minHeight="50dp"
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -91,11 +118,12 @@
         android:id="@+id/etpassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
+        android:textAlignment="center"
+        android:minHeight="50dp"
+        android:paddingLeft="15dp"
+        android:paddingRight="15dp"
         android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="30dp"
         android:hint="@string/txtpassword"
         android:inputType="textPassword"
         app:layout_constraintEnd_toEndOf="parent"
@@ -103,13 +131,16 @@
         app:layout_constraintTop_toBottomOf="@id/etemail"
         tools:ignore="Autofill" />
 
-    <Button
-        android:id="@+id/btnregistrer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/bitmegistrer"
+        android:layout_width="300dp"
+        android:layout_height="75dp"
         android:text="@string/btmregister"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="100dp"
+        app:backgroundTint="@color/green"
         app:layout_constraintTop_toBottomOf="@id/etpassword"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
+

@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">ThisIsExample</string>
-    <string name="txtsaludo">Bienvenido</string>
+    <string name="app_name">Ayuntamiento</string>
+    <string name="txtbienvenida">Bienvenido</string>
 
     <string name="btmregister">Registrarse</string>
     <string name="btmlogin">Inicio Sesión </string>
@@ -13,8 +13,6 @@
     <string name="txtpassword">Contraseña</string>
 
     <string name="logo">logo</string>
-    <string name="menu">Menu</string>
-    <string name="pagina">Link ala pagina oficial</string>
 
     <string name="inicio">Inicio</string>
     <string name="transparencia">Transparencia</string>
