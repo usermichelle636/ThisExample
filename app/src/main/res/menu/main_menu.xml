@@ -6,7 +6,7 @@
             android:title="@string/inicio">
         </item>
         <item
-            android:id="@+id/nav_transparencias"
+            android:id="@+id/nav_transparencia"
             android:title="@string/transparencia">
         </item>
         <item
@@ -14,8 +14,8 @@
             android:title="@string/servicios">
         </item>
         <item
-            android:id="@+id/nav_prensa"
-            android:title="@string/prensa">
+            android:id="@+id/nav_denuncia"
+            android:title="@string/denuncia">
         </item>
     </group>
 

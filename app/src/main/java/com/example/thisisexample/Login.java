@@ -24,16 +24,8 @@ public class Login extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
         // Inicializar vistas
         initViews();
-
         // Configurar botón de login
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -43,7 +35,6 @@ public class Login extends AppCompatActivity {
         });
 
         // Verificar si ya hay un usuario logueado
-        checkIfUserIsLoggedIn();
     }
 
     private void initViews() {
@@ -78,6 +69,7 @@ public class Login extends AppCompatActivity {
 
             // Redirigir a MainActivity
             Intent intent = new Intent(Login.this, MainActivity.class);
+            intent.putExtra("isLoggedIn", true);
             startActivity(intent);
             finish(); // Cerrar esta actividad
         } else {
@@ -112,20 +104,4 @@ public class Login extends AppCompatActivity {
         editor.apply();
     }
 
-    private void checkIfUserIsLoggedIn() {
-        SharedPreferences sharedPreferences = getSharedPreferences("AppPrefs", MODE_PRIVATE);
-        boolean isLoggedIn = sharedPreferences.getBoolean("isLoggedIn", false);
-
-        if (isLoggedIn) {
-            Intent intent = new Intent(Login.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        }
-    }
-
-    @Override
-    public void onBackPressed() {
-        moveTaskToBack(true);
-        finish();
-    }
 }

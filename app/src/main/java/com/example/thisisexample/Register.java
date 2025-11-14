@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
 
 public class Register extends AppCompatActivity {
 
@@ -135,14 +136,5 @@ public class Register extends AppCompatActivity {
         etPhone.setText("");
         etEmail.setText("");
         etPassword.setText("");
-    }
-
-    // Opcional: Método para manejar el botón de retroceso
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        Intent intent = new Intent(this, Login.class);
-        startActivity(intent);
-        finish();
     }
 }
