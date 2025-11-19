@@ -4,19 +4,15 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.widget.Button;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.widget.Toolbar;
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.navigation.NavigationView;
-import com.example.thisisexample.R;
-
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
 
     DrawerLayout drawerLayout;
@@ -29,9 +25,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
        vincular();
        setToolbar();
-       hide();
-       action();
-       back();
+        back();
+        hide();
+        action();
     }
     private void vincular(){
         drawerLayout=findViewById(R.id.main);
@@ -54,8 +50,12 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         boolean isLoggedIn = getIntent().getBooleanExtra("isLoggedIn", false);
         if(!isLoggedIn){
             menu.findItem(R.id.nav_logout).setVisible(false);
+            menu.findItem(R.id.nav_user).setVisible(false);
+            menu.findItem(R.id.nav_register).setVisible(true);
+            menu.findItem(R.id.nav_login).setVisible(true);
         }else {
-            menu.findItem(R.id.nav_logout).setVisible(true);
+            menu.findItem(R.id.nav_register).setVisible(false);
+            menu.findItem(R.id.nav_login).setVisible(false);
         }
     }
     public void back(){
@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                     drawerLayout.closeDrawer(GravityCompat.START);
                 } else {
                     setEnabled(false);
-                    //onBackPressed();
+                    onBackPressed();
                 }
             }
         });
@@ -79,10 +79,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (id == R.id.nav_inicio) {
             Intent intent5 = new Intent(MainActivity.this, MainActivity.class);
             startActivity(intent5);
-        }/*else if (id==R.id.nav_transparencia) {
+        }else if (id==R.id.nav_transparencia) {
             Intent intent0 = new Intent(MainActivity.this, Transparencia.class);
             startActivity(intent0);
-        }else if (id==R.id.nav_servicio) {
+        }/*else if (id==R.id.nav_servicio) {
             Intent intent1 = new Intent(MainActivity.this, Servicios.class);
             startActivity(intent1);
         }else if (id==R.id.nav_denuncia) {
@@ -96,6 +96,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             startActivity(intent4);
         }else if (id == R.id.nav_share) {
             Toast.makeText(this, R.string.share, Toast.LENGTH_SHORT).show();
+        }else if (id == R.id.nav_user) {
+            Intent intent6= new Intent(MainActivity.this, User.class);
+            startActivity(intent6);
+
         }
         drawerLayout.closeDrawer(GravityCompat.START);
         return true;

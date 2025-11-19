@@ -19,26 +19,30 @@
         </item>
     </group>
 
-        <item
-            android:id="@+id/nav_profile"
-            android:title="@string/profile">
-            <menu>
-                <group android:checkableBehavior="single">
-                    <item
-                        android:id="@+id/nav_register"
-                        android:title="@string/btmregister">
-                    </item>
-                    <item
-                        android:id="@+id/nav_login"
-                        android:title="@string/btmlogin">
-                    </item>
-                    <item
-                        android:id="@+id/nav_logout"
-                        android:title="@string/btmlogout">
-                    </item>
-                </group>
-            </menu>
-        </item>
+
+    <item
+        android:title="@string/user">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_user"
+                    android:title="@string/profile">
+                </item>
+                <item
+                    android:id="@+id/nav_register"
+                    android:title="@string/btmregister">
+                </item>
+                <item
+                    android:id="@+id/nav_login"
+                    android:title="@string/btmlogin">
+                </item>
+                <item
+                    android:id="@+id/nav_logout"
+                    android:title="@string/btmlogout">
+                </item>
+            </group>
+        </menu>
+    </item>
 
     <item android:title="@string/comunicate">
         <menu>
@@ -52,5 +56,4 @@
             </item>
         </menu>
     </item>
-
 </menu>

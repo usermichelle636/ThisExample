@@ -19,6 +19,7 @@
     <string name="servicios">Servicios</string>
     <string name="denuncia">Denuncia</string>
     <string name="profile">Perfil</string>
+    <string name="user">Usuario</string>
 
     <string name="comunicate">Comunicate</string>
     <string name="rateUs">Calificanos</string>
@@ -27,5 +28,11 @@
 
     <string name="navigation_drawer_open">open navigation drawer</string>
     <string name="navigation_drawer_close">close navigation drawer</string>
+
+    <string name="formulario">Formulario</string>
+
+    <string name="datos_personales">Datos Personales</string>
+    <string name="datos_ubicacion">Datos de Ubicacion</string>
+
 
 </resources>

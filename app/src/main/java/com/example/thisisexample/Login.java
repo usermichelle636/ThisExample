@@ -7,12 +7,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class Login extends AppCompatActivity {
 
@@ -84,7 +80,7 @@ public class Login extends AppCompatActivity {
 
     private boolean authenticateUser(String email, String password) {
         // Para testing - credenciales de prueba
-        if (email.equals("test@test.com") && password.equals("123456")) {
+        if (email.equals("t@t.com") && password.equals("12")) {
             return true;
         }
 

@@ -12,6 +12,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ThisIsExample">
         <activity
+            android:name=".User"
+            android:exported="false" />
+        <activity
+            android:name=".Address_information"
+            android:exported="false" />
+        <activity
+            android:name=".User_information"
+            android:exported="false" />
+        <activity
+            android:name=".Transparencia"
+            android:exported="false" />
+        <activity
             android:name=".SecondActivity"
             android:exported="false" />
         <activity
