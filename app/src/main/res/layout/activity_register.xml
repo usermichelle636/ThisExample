@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -46,7 +47,7 @@
         app:layout_constraintEnd_toEndOf="parent"/>
 
     <EditText
-        android:id="@+id/etname"
+        android:id="@+id/etName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAlignment="center"
@@ -63,7 +64,7 @@
         tools:ignore="Autofill"/>
 
     <EditText
-        android:id="@+id/etlastname"
+        android:id="@+id/etLastName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAlignment="center"
@@ -76,11 +77,11 @@
         android:inputType="text"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etname"
+        app:layout_constraintTop_toBottomOf="@id/etName"
         tools:ignore="Autofill" />
 
     <EditText
-        android:id="@+id/etphone"
+        android:id="@+id/etPhone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAlignment="center"
@@ -93,11 +94,11 @@
         android:inputType="phone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etlastname"
+        app:layout_constraintTop_toBottomOf="@id/etLastName"
         tools:ignore="Autofill" />
 
     <EditText
-        android:id="@+id/etemail"
+        android:id="@+id/etEmail2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAlignment="center"
@@ -111,11 +112,11 @@
         android:paddingRight="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etphone"
+        app:layout_constraintTop_toBottomOf="@id/etPhone"
         tools:ignore="Autofill" />
 
     <EditText
-        android:id="@+id/etpassword"
+        android:id="@+id/etPassword2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAlignment="center"
@@ -128,19 +129,20 @@
         android:inputType="textPassword"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etemail"
+        app:layout_constraintTop_toBottomOf="@id/etEmail2"
         tools:ignore="Autofill" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/bitmegistrer"
+        android:id="@+id/btnRegister"
         android:layout_width="300dp"
         android:layout_height="75dp"
         android:text="@string/btmregister"
         android:layout_marginTop="100dp"
         app:backgroundTint="@color/green"
-        app:layout_constraintTop_toBottomOf="@id/etpassword"
+        app:layout_constraintTop_toBottomOf="@id/etPassword2"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        android:onClick="OnRegister"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 
