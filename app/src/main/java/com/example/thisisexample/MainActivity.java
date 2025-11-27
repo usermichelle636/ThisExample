@@ -48,15 +48,11 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     public void hide(){
         Menu menu = navigationView.getMenu();
         boolean isLoggedIn = getIntent().getBooleanExtra("isLoggedIn", false);
-        if(!isLoggedIn){
-            menu.findItem(R.id.nav_logout).setVisible(false);
-            menu.findItem(R.id.nav_user).setVisible(false);
-            menu.findItem(R.id.nav_register).setVisible(true);
-            menu.findItem(R.id.nav_login).setVisible(true);
-        }else {
-            menu.findItem(R.id.nav_register).setVisible(false);
-            menu.findItem(R.id.nav_login).setVisible(false);
-        }
+
+        menu.findItem(R.id.nav_logout).setVisible(isLoggedIn);
+        menu.findItem(R.id.nav_user).setVisible(isLoggedIn);
+        menu.findItem(R.id.nav_register).setVisible(!isLoggedIn);
+        menu.findItem(R.id.nav_login).setVisible(!isLoggedIn);
     }
     public void back(){
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

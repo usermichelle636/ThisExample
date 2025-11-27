@@ -1,8 +1,8 @@
 package com.example.thisisexample;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.AsyncTask;
-import android.os.Build;
 import androidx.appcompat.app.AlertDialog;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -132,7 +132,18 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
 
     @Override
     protected void onPostExecute(String result) {
-        alertDialog.setMessage(result);
-        alertDialog.show();
+        if (result != null && (result.trim().equalsIgnoreCase("login success"))) {
+            Intent intent = new Intent(context, MainActivity.class);
+            intent.putExtra("isLoggedIn", true);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            context.startActivity(intent);
+        } else if (result != null && (result.trim().equalsIgnoreCase("register success"))) {
+            Intent intent2 = new Intent(context, MainActivity.class);
+            intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            context.startActivity(intent2);
+        } else {
+            alertDialog.setMessage(result);
+            alertDialog.show();
+        }
     }
 }

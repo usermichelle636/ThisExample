@@ -36,6 +36,8 @@ android {
 
 dependencies {
 
+    implementation(libs.okhttp)
+    implementation("androidx.activity:activity:1.11.0")
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
@@ -47,5 +49,4 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-    implementation("androidx.activity:activity:1.6.0-alpha05")
 }
