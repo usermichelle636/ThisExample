@@ -22,11 +22,6 @@
         </ScrollView>
 
     </RelativeLayout>
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:contentDescription="@string/logo"
-        android:src="@drawable/imagen_sinaloalogo"/>
 
     <TextView
         android:id="@+id/textView2"
@@ -85,7 +80,7 @@
         android:layout_height="75dp"
         android:text="@string/btmlogin"
         android:layout_marginTop="100dp"
-        app:backgroundTint="@color/green"
+        app:backgroundTint="@color/black_beige"
         app:layout_constraintTop_toBottomOf="@id/etPassword"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
