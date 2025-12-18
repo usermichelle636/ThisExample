@@ -37,7 +37,9 @@ android {
 dependencies {
 
     implementation(libs.okhttp)
-    implementation("androidx.activity:activity:1.11.0")
+    implementation(libs.jbcrypt)
+    implementation(libs.gson)
+    implementation(libs.activity.v1120)
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)

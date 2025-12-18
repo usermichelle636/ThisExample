@@ -3,6 +3,8 @@ package com.example.thisisexample;
 import android.content.Context;
 import android.content.Intent;
 import android.os.AsyncTask;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AlertDialog;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -26,8 +28,8 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
     @Override
     protected String doInBackground(String... params) {
         String type = params[0];
-        String login_url = ("http://192.168.1.6/login.php");
-        String register_url = ("http://192.168.1.6/register.php");
+        String login_url = ("http://192.168.1.7/mi_api/login.php");
+        String register_url = ("http://192.168.1.7/mi_api/register.php");
 
         if (type.equals("login")) {
             try {
@@ -134,12 +136,14 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
     protected void onPostExecute(String result) {
         if (result != null && (result.trim().equalsIgnoreCase("login success"))) {
             Intent intent = new Intent(context, MainActivity.class);
-            intent.putExtra("isLoggedIn", true);
+            MainActivity.isLoggedIn = true;
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            Toast.makeText(context, "login success", Toast.LENGTH_SHORT).show();
             context.startActivity(intent);
         } else if (result != null && (result.trim().equalsIgnoreCase("register success"))) {
             Intent intent2 = new Intent(context, MainActivity.class);
             intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            Toast.makeText(context, "register success", Toast.LENGTH_SHORT).show();
             context.startActivity(intent2);
         } else {
             alertDialog.setMessage(result);

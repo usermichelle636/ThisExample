@@ -14,7 +14,9 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.navigation.NavigationView;
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
-
+    static final String SUPABASE_URL = "https://qfvgoljvvmwjjzeakjdw.supabase.co/rest/v1/users";
+    static final String SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmdmdvbGp2dm13amp6ZWFramR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxMjQ4NDgsImV4cCI6MjA3OTcwMDg0OH0.5TqlU2iy3xksrWxpnEzrq_zLSn0z5F_IKx8kw1PjPVM";
+    static boolean isLoggedIn=false;
     DrawerLayout drawerLayout;
     NavigationView navigationView;
     Toolbar toolbar;
@@ -47,12 +49,18 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     }
     public void hide(){
         Menu menu = navigationView.getMenu();
-        boolean isLoggedIn = getIntent().getBooleanExtra("isLoggedIn", false);
-
-        menu.findItem(R.id.nav_logout).setVisible(isLoggedIn);
-        menu.findItem(R.id.nav_user).setVisible(isLoggedIn);
-        menu.findItem(R.id.nav_register).setVisible(!isLoggedIn);
-        menu.findItem(R.id.nav_login).setVisible(!isLoggedIn);
+        //boolean isLoggedIn = getIntent().getBooleanExtra("isLoggedIn", false);
+        if(MainActivity.isLoggedIn) {
+            menu.findItem(R.id.nav_logout).setVisible(true);
+            menu.findItem(R.id.nav_user).setVisible(true);
+            menu.findItem(R.id.nav_register).setVisible(false);
+            menu.findItem(R.id.nav_login).setVisible(false);
+        }else{
+            menu.findItem(R.id.nav_logout).setVisible(false);
+            menu.findItem(R.id.nav_user).setVisible(false);
+            menu.findItem(R.id.nav_register).setVisible(true);
+            menu.findItem(R.id.nav_login).setVisible(true);
+        }
     }
     public void back(){
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

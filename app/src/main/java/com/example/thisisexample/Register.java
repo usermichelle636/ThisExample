@@ -1,5 +1,7 @@
 package com.example.thisisexample;
 
+import static com.example.thisisexample.MainActivity.SUPABASE_URL;
+import static com.example.thisisexample.MainActivity.SUPABASE_KEY;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -10,6 +12,8 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
 
@@ -23,10 +27,6 @@ import okhttp3.Response;
 
 public class Register extends AppCompatActivity {
     private EditText etName, etLastName, etPhone, etEmail2, etPassword2;
-    private Button btnRegister;
-
-    private final String SUPABASE_URL = "https://qfvgoljvvmwjjzeakjdw.supabase.co/rest/v1/users";
-    private final String SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmdmdvbGp2dm13amp6ZWFramR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxMjQ4NDgsImV4cCI6MjA3OTcwMDg0OH0.5TqlU2iy3xksrWxpnEzrq_zLSn0z5F_IKx8kw1PjPVM";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,7 +39,6 @@ public class Register extends AppCompatActivity {
         etPhone = findViewById(R.id.etPhone);
         etEmail2 = findViewById(R.id.etEmail2);
         etPassword2 = findViewById(R.id.etPassword2);
-        btnRegister = findViewById(R.id.btnRegister);
     }
 
     public void OnRegister(View view) {
@@ -48,13 +47,17 @@ public class Register extends AppCompatActivity {
         String phone = etPhone.getText().toString().trim();
         String email = etEmail2.getText().toString().trim();
         String password = etPassword2.getText().toString().trim();
-        /*String type = "register";
-        BackgroundWorker backgroundWorker = new BackgroundWorker(this);
-        backgroundWorker.execute(type, name, lastname, phone, email, password);*/
+        String type = "register";
+
         if (name.isEmpty() || lastname.isEmpty() || phone.isEmpty() || email.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
+
+        BackgroundWorker backgroundWorker = new BackgroundWorker(this);
+        backgroundWorker.execute(type, name, lastname, phone, email, password);
+        /*// Hashear la contraseña con un salt generado automáticamente
+        String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
 
         OkHttpClient client = new OkHttpClient();
         MediaType JSON = MediaType.get("application/json; charset=utf-8");
@@ -64,7 +67,7 @@ public class Register extends AppCompatActivity {
                 + "\"LastName\": \"" + lastname + "\","
                 + "\"Phone\": \"" + phone + "\","
                 + "\"Email\": \"" + email + "\","
-                + "\"Password\": \"" + password + "\""
+                + "\"Password\": \"" + hashedPassword + "\""
                 + "}";
 
         RequestBody body = RequestBody.create(json, JSON);
@@ -95,11 +98,11 @@ public class Register extends AppCompatActivity {
                     Toast.makeText(Register.this, "Usuario Registrado", Toast.LENGTH_SHORT).show();
 
                     // Volver al login
-                    Intent intent = new Intent(Register.this, Login.class);
+                    Intent intent = new Intent(Register.this, MainActivity.class);
                     startActivity(intent);
                     finish();
                 });
             }
-        });
+        });*/
     }
 }
