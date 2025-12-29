@@ -1,4 +1,4 @@
-package com.example.thisisexample;
+package com.example.thisisexample.userdata;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.thisisexample.R;
 
 public class User extends AppCompatActivity {
     Button buttonA,buttonB;
