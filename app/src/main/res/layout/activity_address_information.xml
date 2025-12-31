@@ -15,20 +15,54 @@
             layout="@layout/toolbar" />
 
         <ScrollView
+            android:id="@+id/scrollView3"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_below="@id/toolbar">
         </ScrollView>
 
+        <EditText
+            android:id="@+id/etcolony"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/etpostcode"
+            android:layout_marginBottom="20dp"
+            android:hint="@string/colony"
+            android:inputType="text"
+            android:autofillHints=""/>
+
+        <EditText
+            android:id="@+id/etpostcode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/etstreet"
+            android:layout_marginBottom="20dp"
+            android:hint="@string/postcode"
+            android:inputType="number"
+            android:autofillHints=""/>
+
+        <EditText
+            android:id="@+id/etstreet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/btnsave"
+            android:layout_marginBottom="200dp"
+            android:hint="@string/street"
+            android:inputType="text"
+            android:autofillHints=""/>
+
+        <Button
+            android:id="@+id/btnsave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/scrollView3"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="150dp"
+            android:layout_marginBottom="100dp"
+            android:text="@string/btmsave"
+            app:backgroundTint="@color/black_beige" />
     </RelativeLayout>
 
-    <TextView
-        android:id="@+id/textView5"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/datos_ubicacion"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,4 +1,4 @@
-package com.example.thisisexample;
+package com.example.thisisexample.menu;
 
 import android.os.Bundle;
 
@@ -8,11 +8,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class Transparencia extends AppCompatActivity {
+import com.example.thisisexample.R;
+
+public class Denuncia extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_transparencia);
+        setContentView(R.layout.activity_denuncia);
     }
 }

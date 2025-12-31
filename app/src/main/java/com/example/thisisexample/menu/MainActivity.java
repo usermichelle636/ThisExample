@@ -1,4 +1,4 @@
-package com.example.thisisexample;
+package com.example.thisisexample.menu;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import com.example.thisisexample.R;
 import com.example.thisisexample.userdata.User;
 import com.example.thisisexample.usersesion.Login;
 import com.example.thisisexample.usersesion.Register;
@@ -32,15 +33,16 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
         vincular();
         setToolbar();
-        back();
+        onBackPressed();
     }
+
     @Override
     protected void onResume() {
         super.onResume();
         hide();
         action();
     }
-
+    //vinculamos los elementos
     private void vincular() {
         drawerLayout = findViewById(R.id.main);
         navigationView = findViewById(R.id.nav_view);
@@ -51,6 +53,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         setSupportActionBar(toolbar);
     }
 
+    //menu lateral
     protected void action() {
         navigationView.bringToFront();
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawerLayout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
@@ -59,7 +62,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         navigationView.setNavigationItemSelectedListener(this);
         navigationView.setCheckedItem(R.id.main);
     }
-
+    //dependiendo de la variable isLogged mostrara ciertas opciones del menu
     public void hide() {
         Menu menu = navigationView.getMenu();
         if (MainActivity.isLoggedIn) {
@@ -74,8 +77,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             menu.findItem(R.id.nav_login).setVisible(true);
         }
     }
+    //si el menu lateral esta activo este metodo evita que cierre la app y en su lugar cierra el menu
 
-    public void back() {
+    @Override
+    public void onBackPressed() {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -89,7 +94,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             }
         });
     }
-
+    //este metodo es quien se encarga de manejar los clicks del menu lateral y redirigir ala activity correpondiente
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
 
@@ -103,10 +108,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }/*else if (id==R.id.nav_servicio) {
             Intent intent1 = new Intent(MainActivity.this, Servicios.class);
             startActivity(intent1);
-        }else if (id==R.id.nav_denuncia) {
+        }*/else if (id==R.id.nav_denuncia) {
             Intent intent2 = new Intent(MainActivity.this, Denuncia.class);
             startActivity(intent2);
-        }*/ else if (id == R.id.nav_register) {
+        } else if (id == R.id.nav_register) {
             Intent intent3 = new Intent(MainActivity.this, Register.class);
             startActivity(intent3);
         } else if (id == R.id.nav_login) {

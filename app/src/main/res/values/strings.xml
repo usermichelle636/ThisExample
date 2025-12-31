@@ -5,6 +5,7 @@
     <string name="btmregister">Registrarse</string>
     <string name="btmlogin">Inicio Sesión </string>
     <string name="btmlogout">Cerrar Sesión </string>
+    <string name="btmsave">Guardar </string>
 
     <string name="txtname">Nombre(s)</string>
     <string name="txtlastname">Apellidos</string>
@@ -32,7 +33,11 @@
     <string name="formulario">Formulario</string>
 
     <string name="datos_personales">Datos Personales</string>
+
     <string name="datos_ubicacion">Datos de Ubicacion</string>
+    <string name="colony">Colonia</string>
+    <string name="street">Calle</string>
+    <string name="postcode">Codigo Postal</string>
 
 
 </resources>

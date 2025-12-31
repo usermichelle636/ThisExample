@@ -7,7 +7,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 
-import com.example.thisisexample.MainActivity;
+import com.example.thisisexample.menu.MainActivity;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -76,20 +76,15 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
             bufferedWriter.close();
             outputStream.close();
 
-            // ---- CAMBIO IMPORTANTE: LEER LA RESPUESTA ----
             int responseCode = httpURLConnection.getResponseCode();
             InputStream inputStream;
 
-            // Si la respuesta es exitosa (código 2xx), lee el inputStream normal
             if (responseCode >= 200 && responseCode < 300) {
                 inputStream = httpURLConnection.getInputStream();
             } else {
-                // Si NO es exitosa (códigos 4xx, 5xx), lee el errorStream
-                // Aquí es donde obtendrás "wrong password" o errores similares de tu API
                 inputStream = httpURLConnection.getErrorStream();
             }
 
-            // Si inputStream es nulo, significa que no hubo cuerpo en la respuesta
             if (inputStream == null) {
                 return "Error: No se recibió respuesta del servidor (código: " + responseCode + ")";
             }
@@ -101,14 +96,13 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
                 result.append(line);
             }
 
-            return result.toString(); // Devuelve lo que el PHP imprimió ("login success", "wrong password", etc.)
+            return result.toString(); // Devuelve lo que el PHP imprimió
 
         } catch (Exception e) {
-            // Este catch ahora es para errores de red más graves (ej. no hay conexión)
-            e.printStackTrace(); // Imprime el error en Logcat para depuración
+            e.printStackTrace();
             return "Error de Conexión: " + e.getMessage();
         } finally {
-            // Asegúrate de cerrar siempre la conexión y el reader
+            // cerrar la conexión y el reader
             if (httpURLConnection != null) {
                 httpURLConnection.disconnect();
             }
