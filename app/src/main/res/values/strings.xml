@@ -39,5 +39,38 @@
     <string name="street">Calle</string>
     <string name="postcode">Codigo Postal</string>
 
+    <!-- Nuevas cadenas agregadas -->
+    <string name="domicilio">Domicilio</string>
+    <string name="calle">Calle</string>
+    <string name="numero">Número</string>
+    <string name="codigo_postal">Código Postal</string>
+    <string name="colonia">Colonia</string>
+    <string name="ciudad">Ciudad</string>
+
+    <string name="news_section_title">Noticias Recientes</string>
+    <string name="news_1_title">Jornadas Médicas en tu Colonia</string>
+    <string name="news_1_date">10 de Enero, 2024</string>
+    <string name="news_1_desc">Servicios de salud gratuitos para toda la familia...</string>
+    <string name="read_more">Leer más</string>
+
+    <string name="news_2_title">Descuentos en Predial</string>
+    <string name="news_2_date">05 de Enero, 2024</string>
+    <string name="news_2_desc">Aprovecha los descuentos por pronto pago...</string>
+
+    <string name="footer_address">Av. Álvaro Obregón S/N, Centro, Culiacán, Sin.</string>
+    <string name="footer_contact">Tel: 667 758 0101</string>
+    <string name="footer_copyright">© 2024 Ayuntamiento de Culiacán</string>
+
+    <!-- Strings faltantes agregados en esta iteración -->
+    <string name="title_transparencia">Transparencia</string>
+    <string name="portal_transparencia">Portal de Transparencia</string>
+    <string name="armonizacion_contable">Armonización Contable</string>
+    <string name="normatividad">Normatividad</string>
+    <string name="articulo_70">Artículo 70</string>
+    <string name="cuenta_publica">Cuenta Pública</string>
+    <string name="planeacion_evaluacion">Planeación y Evaluación</string>
+    <string name="string_transparencia">Seleccione una opción para ver la información detallada.</string>
+    
+    <string name="direccion_label">Ver y editar dirección</string>
 
 </resources>

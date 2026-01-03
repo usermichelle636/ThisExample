@@ -4,6 +4,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -33,7 +36,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
         vincular();
         setToolbar();
-        onBackPressed();
+        setupBackPress();
     }
 
     @Override
@@ -60,7 +63,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
         navigationView.setNavigationItemSelectedListener(this);
-        navigationView.setCheckedItem(R.id.main);
+        navigationView.setCheckedItem(R.id.nav_inicio);
     }
     //dependiendo de la variable isLogged mostrara ciertas opciones del menu
     public void hide() {
@@ -79,8 +82,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     }
     //si el menu lateral esta activo este metodo evita que cierre la app y en su lugar cierra el menu
 
-    @Override
-    public void onBackPressed() {
+    private void setupBackPress() {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -89,7 +91,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                     drawerLayout.closeDrawer(GravityCompat.START);
                 } else {
                     setEnabled(false);
-                    getOnBackPressedDispatcher();
+                    getOnBackPressedDispatcher().onBackPressed();
                 }
             }
         });
@@ -117,8 +119,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         } else if (id == R.id.nav_login) {
             Intent intent4 = new Intent(MainActivity.this, Login.class);
             startActivity(intent4);
-        } else if (id == R.id.nav_share) {
-            Toast.makeText(this, R.string.share, Toast.LENGTH_SHORT).show();
         } else if (id == R.id.nav_user) {
             Intent intent6 = new Intent(MainActivity.this, User.class);
             startActivity(intent6);
@@ -129,5 +129,29 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }
         drawerLayout.closeDrawer(GravityCompat.START);
         return true;
+    }
+
+    public void toggleNews1(View view) {
+        TextView fullContent = findViewById(R.id.news_1_content_full);
+        Button btnReadMore = (Button) view;
+        if (fullContent.getVisibility() == View.GONE) {
+            fullContent.setVisibility(View.VISIBLE);
+            btnReadMore.setText("Leer menos");
+        } else {
+            fullContent.setVisibility(View.GONE);
+            btnReadMore.setText(R.string.read_more);
+        }
+    }
+
+    public void toggleNews2(View view) {
+        TextView fullContent = findViewById(R.id.news_2_content_full);
+        Button btnReadMore = (Button) view;
+        if (fullContent.getVisibility() == View.GONE) {
+            fullContent.setVisibility(View.VISIBLE);
+            btnReadMore.setText("Leer menos");
+        } else {
+            fullContent.setVisibility(View.GONE);
+            btnReadMore.setText(R.string.read_more);
+        }
     }
 }
