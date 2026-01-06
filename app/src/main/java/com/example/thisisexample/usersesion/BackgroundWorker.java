@@ -96,7 +96,7 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
                 result.append(line);
             }
 
-            return result.toString(); // Devuelve lo que el PHP imprimió
+            return result.toString();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -131,8 +131,9 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             Toast.makeText(context, "login success", Toast.LENGTH_SHORT).show();
             context.startActivity(intent);
+
         } else if (result != null && (result.trim().equalsIgnoreCase("register success"))) {
-            Intent intent2 = new Intent(context, MainActivity.class);
+            Intent intent2 = new Intent(context, Login.class);
             intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             Toast.makeText(context, "register success", Toast.LENGTH_SHORT).show();
             context.startActivity(intent2);

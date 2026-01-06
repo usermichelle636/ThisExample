@@ -10,7 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.thisisexample.R;
 
 public class User extends AppCompatActivity {
-    Button buttonA,buttonB;
+    Button buttonA, buttonB;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {

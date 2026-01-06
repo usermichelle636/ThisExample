@@ -38,7 +38,7 @@ public class Register extends AppCompatActivity {
             Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
-        if(phone.length()!=10){
+        if (phone.length() != 10) {
             Toast.makeText(this, "El número de teléfono debe tener 10 dígitos", Toast.LENGTH_SHORT).show();
             return;
         }

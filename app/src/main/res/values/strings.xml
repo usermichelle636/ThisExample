@@ -70,7 +70,30 @@
     <string name="cuenta_publica">Cuenta Pública</string>
     <string name="planeacion_evaluacion">Planeación y Evaluación</string>
     <string name="string_transparencia">Seleccione una opción para ver la información detallada.</string>
-    
+
     <string name="direccion_label">Ver y editar dirección</string>
 
+    <string name="report">Realizar reporte</string>
+    <string name="selectOption">Selecciona una opción</string>
+    <string name="next">Siguiente</string>
+
+    <string-array name="denuncia_options">
+        <item>Abastecimiento de agua potable (JAPAC)</item>
+        <item>Drenaje sanitario</item>
+        <item>Alcantarillado pluvial</item>
+        <item>Tratamiento de aguas residuales</item>
+        <item>Electricidad</item>
+        <item>Alumbrado público</item>
+        <item>Gas LP por red o distribución</item>
+        <item>Recolección de residuos sólidos urbanos</item>
+        <item>Limpieza viaria y barrido de calles</item>
+        <item>Manejo de residuos especiales (voluminosos, electrónicos)</item>
+        <item>Control de tiraderos clandestinos</item>
+        <item>Mantenimiento de áreas verdes y parques</item>
+        <item>Mantenimiento de calles y avenidas</item>
+        <item>Pavimentación y bacheo</item>
+    </string-array>
+
+    <string name="altitude">Latitud</string>
+    <string name="longitude">Longitud</string>
 </resources>

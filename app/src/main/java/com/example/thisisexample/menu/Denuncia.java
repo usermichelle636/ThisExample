@@ -1,14 +1,13 @@
 package com.example.thisisexample.menu;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.example.thisisexample.R;
+import com.example.thisisexample.report.LocationUser;
 
 public class Denuncia extends AppCompatActivity {
 
@@ -16,5 +15,10 @@ public class Denuncia extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_denuncia);
+    }
+
+    public void Next(View view) {
+        Intent intent = new Intent(this, LocationUser.class);
+        startActivity(intent);
     }
 }

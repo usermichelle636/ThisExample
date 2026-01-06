@@ -12,6 +12,7 @@ import com.example.thisisexample.R;
 
 public class Login extends AppCompatActivity {
     private EditText etEmail, etPassword;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -30,6 +31,10 @@ public class Login extends AppCompatActivity {
             Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
+        // Guardar el email en SharedPreferences
+        SessionManager sessionManager = new SessionManager(this);
+        sessionManager.saveCurrentUser(email);
+
         BackgroundWorker backgroundWorker = new BackgroundWorker(this);
         backgroundWorker.execute(type, email, password);
     }

@@ -21,6 +21,7 @@ import com.example.thisisexample.R;
 import com.example.thisisexample.userdata.User;
 import com.example.thisisexample.usersesion.Login;
 import com.example.thisisexample.usersesion.Register;
+import com.example.thisisexample.usersesion.SessionManager;
 import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
@@ -45,6 +46,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         hide();
         action();
     }
+
     //vinculamos los elementos
     private void vincular() {
         drawerLayout = findViewById(R.id.main);
@@ -65,6 +67,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         navigationView.setNavigationItemSelectedListener(this);
         navigationView.setCheckedItem(R.id.nav_inicio);
     }
+
     //dependiendo de la variable isLogged mostrara ciertas opciones del menu
     public void hide() {
         Menu menu = navigationView.getMenu();
@@ -80,8 +83,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             menu.findItem(R.id.nav_login).setVisible(true);
         }
     }
-    //si el menu lateral esta activo este metodo evita que cierre la app y en su lugar cierra el menu
 
+    //si el menu lateral esta activo este metodo evita que cierre la app y en su lugar cierra el menu
     private void setupBackPress() {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -96,6 +99,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             }
         });
     }
+
     //este metodo es quien se encarga de manejar los clicks del menu lateral y redirigir ala activity correpondiente
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
@@ -110,7 +114,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }/*else if (id==R.id.nav_servicio) {
             Intent intent1 = new Intent(MainActivity.this, Servicios.class);
             startActivity(intent1);
-        }*/else if (id==R.id.nav_denuncia) {
+        }*/ else if (id == R.id.nav_denuncia) {
             Intent intent2 = new Intent(MainActivity.this, Denuncia.class);
             startActivity(intent2);
         } else if (id == R.id.nav_register) {
@@ -122,9 +126,12 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         } else if (id == R.id.nav_user) {
             Intent intent6 = new Intent(MainActivity.this, User.class);
             startActivity(intent6);
-        } else if(id == R.id.nav_logout){
+        } else if (id == R.id.nav_logout) {
             MainActivity.isLoggedIn = false;
             hide();
+            // Borrar el email del usuario de SharedPreferences
+            SessionManager sessionManager = new SessionManager(this);
+            sessionManager.clearSession();
             Toast.makeText(this, "Cerrando sesión", Toast.LENGTH_SHORT).show();
         }
         drawerLayout.closeDrawer(GravityCompat.START);

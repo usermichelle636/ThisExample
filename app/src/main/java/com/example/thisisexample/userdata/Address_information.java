@@ -3,14 +3,15 @@ package com.example.thisisexample.userdata;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View; // Importar View para el OnClickListenerimport android.widget.Button;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Toast; // Importar Toast para los mensajes
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.thisisexample.R;
+import com.example.thisisexample.usersesion.SessionManager;
 
 public class Address_information extends AppCompatActivity {
     private EditText etcolony, etpostcode, etstreet;
@@ -35,10 +36,10 @@ public class Address_information extends AppCompatActivity {
             }
         });
 
-        //Cargar los datos guardados al iniciar
         loadAddressData();
 
     }
+
     //vincular los elementos
     private void initViews() {
         etcolony = findViewById(R.id.etcolony);
@@ -49,6 +50,15 @@ public class Address_information extends AppCompatActivity {
 
     //guardar los datos
     private void saveAddressData() {
+        // Obtener el email del usuario actual
+        SessionManager sessionManager = new SessionManager(this);
+        String currentUserEmail = sessionManager.getCurrentUserEmail();
+
+        if (currentUserEmail == null) {
+            Toast.makeText(this, "Error: No se ha iniciado sesión", Toast.LENGTH_LONG).show();
+            return;
+        }
+
         String colony = etcolony.getText().toString().trim();
         String postcode = etpostcode.getText().toString().trim();
         String street = etstreet.getText().toString().trim();
@@ -59,15 +69,14 @@ public class Address_information extends AppCompatActivity {
             return;
         }
 
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        //Construir el nombre del archivo dinámicamente para cada usuario
+        String userPrefsName = PREFS_NAME + "_" + currentUserEmail;
+        SharedPreferences sharedPreferences = getSharedPreferences(userPrefsName, Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
 
-        // Guardar los datos usando el formato clave-valor
         editor.putString(KEY_COLONY, colony);
         editor.putString(KEY_POSTCODE, postcode);
         editor.putString(KEY_STREET, street);
-
-        // Aplicar los cambios.
         editor.apply();
 
         Toast.makeText(this, "Dirección guardada correctamente", Toast.LENGTH_LONG).show();
@@ -76,14 +85,21 @@ public class Address_information extends AppCompatActivity {
 
     // cargar datos guardados
     private void loadAddressData() {
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        // Obtener el email del usuario actual
+        SessionManager sessionManager = new SessionManager(this);
+        String currentUserEmail = sessionManager.getCurrentUserEmail();
 
-        // Leer los datos guardados.
+        if (currentUserEmail == null) {
+            return;
+        }
+        //Leer del archivo dinámico
+        String userPrefsName = PREFS_NAME + "_" + currentUserEmail;
+        SharedPreferences sharedPreferences = getSharedPreferences(userPrefsName, Context.MODE_PRIVATE);
+
         String savedColony = sharedPreferences.getString(KEY_COLONY, "");
         String savedPostcode = sharedPreferences.getString(KEY_POSTCODE, "");
         String savedStreet = sharedPreferences.getString(KEY_STREET, "");
 
-        // Rellenar los EditText con los datos guardados
         etcolony.setText(savedColony);
         etpostcode.setText(savedPostcode);
         etstreet.setText(savedStreet);

@@ -11,6 +11,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.thisisexample.R;
+import com.example.thisisexample.usersesion.SessionManager;
 
 public class User_information extends AppCompatActivity {
     private EditText etname, etphone;
@@ -34,10 +35,10 @@ public class User_information extends AppCompatActivity {
             }
         });
 
-        //Cargar los datos guardados al iniciar
         loadAddressData();
 
     }
+
     //vincular los elementos
     private void initViews() {
         etname = findViewById(R.id.etname);
@@ -47,6 +48,15 @@ public class User_information extends AppCompatActivity {
 
     //guardar los datos
     private void saveAddressData() {
+        // Obtener el email del usuario actual
+        SessionManager sessionManager = new SessionManager(this);
+        String currentUserEmail = sessionManager.getCurrentUserEmail();
+
+        if (currentUserEmail == null) {
+            Toast.makeText(this, "Error: No se ha iniciado sesión", Toast.LENGTH_LONG).show();
+            return;
+        }
+
         String name = etname.getText().toString().trim();
         String phone = etphone.getText().toString().trim();
 
@@ -56,7 +66,9 @@ public class User_information extends AppCompatActivity {
             return;
         }
 
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        //Construir el nombre del archivo dinámicamente para cada usuario
+        String userPrefsName = PREFS_NAME + "_" + currentUserEmail;
+        SharedPreferences sharedPreferences = getSharedPreferences(userPrefsName, Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
 
         // Guardar los datos usando el formato clave-valor
@@ -72,7 +84,16 @@ public class User_information extends AppCompatActivity {
 
     // cargar datos guardados
     private void loadAddressData() {
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        // Obtener el email del usuario actual
+        SessionManager sessionManager = new SessionManager(this);
+        String currentUserEmail = sessionManager.getCurrentUserEmail();
+
+        if (currentUserEmail == null) {
+            return;
+        }
+        //Leer del archivo dinámico
+        String userPrefsName = PREFS_NAME + "_" + currentUserEmail;
+        SharedPreferences sharedPreferences = getSharedPreferences(userPrefsName, Context.MODE_PRIVATE);
 
         // Leer los datos guardados.
         String savedName = sharedPreferences.getString(KEY_NAME, "");
