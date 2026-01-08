@@ -12,24 +12,60 @@
         android:name="com.google.android.gms.maps.SupportMapFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="116dp"
-        android:layout_marginBottom="51dp"
-        app:layout_constraintBottom_toTopOf="@+id/button"
+        android:layout_marginBottom="56dp"
+        app:layout_constraintBottom_toTopOf="@+id/etcolony"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         map:cameraZoom="10"
         map:uiRotateGestures="true"
         map:uiZoomControls="true" />
 
-    <Button
-        android:id="@+id/button"
+    <EditText
+        android:id="@+id/etcolony"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
+        android:layout_marginStart="52dp"
+        android:layout_marginBottom="230dp"
+        android:ems="10"
+        android:inputType="text"
+        android:hint="@string/colony"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/map" />
+        app:layout_constraintTop_toBottomOf="@+id/map"
+        android:autofillHints="colony"/>
+
+    <EditText
+        android:id="@+id/etpostcode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="number"
+        android:hint="@string/postcode"
+        app:layout_constraintStart_toStartOf="@+id/etcolony"
+        app:layout_constraintTop_toBottomOf="@+id/etcolony"
+        android:autofillHints="postcode"/>
+
+    <EditText
+        android:id="@+id/etstreet"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="text"
+        android:hint="@string/street"
+        app:layout_constraintStart_toStartOf="@+id/etpostcode"
+        app:layout_constraintTop_toBottomOf="@+id/etpostcode"
+        android:autofillHints="street"/>
+
+    <Button
+        android:id="@+id/btnnext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:text="@string/next"
+        app:layout_constraintEnd_toEndOf="@+id/etstreet"
+        app:layout_constraintTop_toBottomOf="@+id/etstreet"
+        android:onClick="Next"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

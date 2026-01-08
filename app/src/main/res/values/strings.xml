@@ -39,7 +39,6 @@
     <string name="street">Calle</string>
     <string name="postcode">Codigo Postal</string>
 
-    <!-- Nuevas cadenas agregadas -->
     <string name="domicilio">Domicilio</string>
     <string name="calle">Calle</string>
     <string name="numero">Número</string>
@@ -96,4 +95,6 @@
 
     <string name="altitude">Latitud</string>
     <string name="longitude">Longitud</string>
+    <string name="btnCamera">Camara</string>
+
 </resources>

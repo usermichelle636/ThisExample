@@ -8,6 +8,16 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="true" />
+
     <meta-data
         android:name="com.google.android.geo.API_KEY"
         android:value="AIzaSyCo_koNbMxY-A0sPp8_Y9EWhV4ECBNaHYY" />
@@ -23,10 +33,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ThisIsExample"
         android:usesCleartextTraffic="true"
+        android:enableOnBackInvokedCallback="true"
         tools:targetApi="31">
+        <activity
+            android:name=".report.Photo"
+            android:exported="false" />
+
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyCo_koNbMxY-A0sPp8_Y9EWhV4ECBNaHYY" />
+
         <activity
             android:name=".report.LocationUser"
             android:exported="false" />
