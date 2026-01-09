@@ -96,5 +96,6 @@
     <string name="altitude">Latitud</string>
     <string name="longitude">Longitud</string>
     <string name="btnCamera">Camara</string>
+    <string name="finish">finalizar</string>
 
 </resources>
