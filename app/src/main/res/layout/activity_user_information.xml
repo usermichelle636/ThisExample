@@ -7,6 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F5F5"
+    android:fitsSystemWindows="true"
     tools:context=".userdata.User_information">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -19,17 +20,16 @@
             android:layout_width="match_parent"
             android:layout_height="100dp"
             android:background="@color/black_carmesi"
-            app:contentInsetStart="0dp"
-            app:contentInsetStartWithNavigation="0dp"
-            app:layout_scrollFlags="scroll|enterAlways"
             app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
 
             <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/logo_culiacan"
                 android:layout_gravity="center"
                 android:contentDescription="@string/logo"
-                android:src="@drawable/logo_culiacan2" />
+                android:adjustViewBounds="true"
+                android:maxHeight="80dp"/>
 
         </androidx.appcompat.widget.Toolbar>
 
@@ -57,7 +57,6 @@
                 android:textColor="#591228"
                 android:layout_marginBottom="24dp"/>
 
-            <!-- Tarjeta de Edición de Usuario -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -71,7 +70,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Foto de Perfil (Opcional, solo visual por ahora) -->
                     <ImageView
                         android:id="@+id/img_profile"
                         android:layout_width="100dp"
@@ -99,6 +97,21 @@
                             android:inputType="textPersonName"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Campo: Apellido -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/txtlastname"
+                        android:layout_marginBottom="16dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etlastname"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPersonName"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
                     <!-- Campo: Teléfono -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
@@ -119,6 +132,7 @@
                         android:id="@+id/btnsave"
                         android:layout_width="match_parent"
                         android:layout_height="60dp"
+                        android:onClick="saveAddressData"
                         android:text="@string/btmsave"
                         android:backgroundTint="#591228"
                         android:textColor="#FFFFFF"

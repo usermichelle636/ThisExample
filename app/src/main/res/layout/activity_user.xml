@@ -1,46 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".User">
-    <RelativeLayout
+    android:fitsSystemWindows="true"
+    tools:context=".userdata.User">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-        <include
+        <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
-            layout="@layout/toolbar" />
-
-        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@id/toolbar">
-        </ScrollView>
+            android:layout_height="100dp"
+            android:background="@color/black_carmesi"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
 
-    </RelativeLayout>
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/logo_culiacan"
+                android:layout_gravity="center"
+                android:contentDescription="@string/logo"
+                android:adjustViewBounds="true"
+                android:maxHeight="80dp"/>
 
-    <Button
-        android:id="@+id/buttonA"
-        android:layout_width="300dp"
-        android:layout_height="100dp"
-        android:layout_marginTop="200dp"
-        android:text="@string/datos_personales"
-        app:backgroundTint="@color/black_beige"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.appcompat.widget.Toolbar>
 
-    <Button
-        android:id="@+id/buttonB"
-        android:layout_width="300dp"
-        android:layout_height="100dp"
-        android:layout_marginBottom="200dp"
-        android:text="@string/datos_ubicacion"
-        app:backgroundTint="@color/black_beige"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <Button
+            android:id="@+id/buttonA"
+            android:layout_width="300dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="200dp"
+            android:text="@string/datos_personales"
+            app:backgroundTint="@color/black_beige"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/buttonB"
+            android:layout_width="300dp"
+            android:layout_height="100dp"
+            android:layout_marginBottom="200dp"
+            android:text="@string/datos_ubicacion"
+            app:backgroundTint="@color/black_beige"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

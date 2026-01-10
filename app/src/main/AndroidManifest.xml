@@ -68,6 +68,9 @@
             android:name=".usersesion.Register"
             android:exported="false" />
         <activity
+            android:name=".menu.Servicios"
+            android:exported="false" />
+        <activity
             android:name=".menu.MainActivity"
             android:exported="true">
             <intent-filter>

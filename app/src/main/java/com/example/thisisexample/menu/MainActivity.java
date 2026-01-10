@@ -111,10 +111,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         } else if (id == R.id.nav_transparencia) {
             Intent intent0 = new Intent(MainActivity.this, Transparencia.class);
             startActivity(intent0);
-        }/*else if (id==R.id.nav_servicio) {
+        } else if (id==R.id.nav_servicio) {
             Intent intent1 = new Intent(MainActivity.this, Servicios.class);
             startActivity(intent1);
-        }*/ else if (id == R.id.nav_denuncia) {
+        } else if (id == R.id.nav_denuncia) {
             Intent intent2 = new Intent(MainActivity.this, Denuncia.class);
             startActivity(intent2);
         } else if (id == R.id.nav_register) {

@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
@@ -23,23 +24,32 @@ public class Photo extends AppCompatActivity {
     private static final int CAMERA_PERMISSION_CODE = 100;
     private static final int CAMERA_REQUEST = 1;
 
-    Button btnCamera;
-    ImageView imgView;
+    private CardView cardCamera;
+    private ImageView imgView;
+    private Button btnFinishReport;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_photo);
         initViews();
-    }
-
-    public void onClick(View view) {
-        checkCameraPermissionAndOpenCamera();
+        setupListeners();
     }
 
     private void initViews() {
-        btnCamera = findViewById(R.id.btnCamera);
+        cardCamera = findViewById(R.id.card_camera);
         imgView = findViewById(R.id.imageView);
+        btnFinishReport = findViewById(R.id.btnFinishReport);
+    }
+
+    private void setupListeners() {
+        cardCamera.setOnClickListener(v -> checkCameraPermissionAndOpenCamera());
+        
+        btnFinishReport.setOnClickListener(v -> {
+            // Lógica para finalizar el reporte
+            Toast.makeText(this, "Reporte finalizado", Toast.LENGTH_SHORT).show();
+            finish();
+        });
     }
 
     private void checkCameraPermissionAndOpenCamera() {
@@ -65,17 +75,21 @@ public class Photo extends AppCompatActivity {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 onCamera();
             } else {
-                Toast.makeText(this, "Camera permission is required to use the camera", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "El permiso de la cámara es necesario", Toast.LENGTH_SHORT).show();
             }
         }
     }
 
+    @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == CAMERA_REQUEST && resultCode == RESULT_OK) {
             Bundle extras = data.getExtras();
-            Bitmap imgBitmap = (Bitmap) extras.get("data");
-            imgView.setImageBitmap(imgBitmap);
+            if (extras != null) {
+                Bitmap imgBitmap = (Bitmap) extras.get("data");
+                imgView.setImageBitmap(imgBitmap);
+                btnFinishReport.setEnabled(true);
+            }
         }
     }
 }
