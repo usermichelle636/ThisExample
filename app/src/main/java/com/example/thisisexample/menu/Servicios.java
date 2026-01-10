@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -20,19 +19,13 @@ public class Servicios extends AppCompatActivity {
     }
 
     private void setupServiceLinks() {
-        // Trámites y Requisitos
-        findViewById(R.id.service_predial_tv).setOnClickListener(v -> openUrl("https://www.culiacan.gob.mx/predial/"));
-        findViewById(R.id.service_japac_tv).setOnClickListener(v -> openUrl("https://www.japac.gob.mx/recibo/"));
-        findViewById(R.id.service_licencias_tv).setOnClickListener(v -> openUrl("https://www.culiacan.gob.mx/servicios/licencias-de-construccion/"));
-        findViewById(R.id.service_empresas_tv).setOnClickListener(v -> openUrl("https://www.culiacan.gob.mx/servicios/sare/"));
-
-        // Pagos en Línea
-        findViewById(R.id.service_pago_predial_tv).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/predial/"));
-        findViewById(R.id.service_pago_multas_tv).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/multas/"));
-
-        // Consultas
-        findViewById(R.id.service_consulta_adeudo_tv).setOnClickListener(v -> openUrl("https://servicios.sinaloa.gob.mx/vehicular-adeudo"));
-        findViewById(R.id.service_directorio_tv).setOnClickListener(v -> openUrl("https://www.culiacan.gob.mx/directorio/"));
+        findViewById(R.id.button_predial).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/predial/"));
+        findViewById(R.id.button_whatsapp).setOnClickListener(v -> openUrl("https://api.whatsapp.com/send?phone=526677580101"));
+        findViewById(R.id.button_tramites).setOnClickListener(v -> openUrl("http://tramites.culiacan.gob.mx/consultatramites/site.aspx"));
+        findViewById(R.id.button_multas_transito).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/multas-transito"));
+        findViewById(R.id.button_multas_municipales).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/multas-municipales"));
+        findViewById(R.id.button_multas_federales).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/multas-federales"));
+        findViewById(R.id.button_recibos).setOnClickListener(v -> openUrl("https://validarecibo.culiacan.gob.mx/#/home"));
     }
 
     private void openUrl(String url) {

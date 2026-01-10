@@ -105,17 +105,23 @@
     <string name="denuncia_subtitle">Seleccione el servicio que desea reportar</string>
     <string name="denuncia_select_service">Seleccionar servicio</string>
     <string name="services_title">Servicios</string>
-    <string name="services_subtitle">Seleccione una categoría para ver los servicios disponibles</string>
-    <string name="services_category_tramites">Trámites</string>
-    <string name="service_predial">Predial</string>
-    <string name="service_japac">JAPAC</string>
-    <string name="service_licencias">Licencias</string>
-    <string name="service_empresas">Empresas</string>
-    <string name="services_category_pagos">Pagos</string>
-    <string name="service_pago_predial">Pago de predial</string>
-    <string name="service_pago_multas">Pago de multas</string>
-    <string name="services_category_consultas">Consultas</string>
-    <string name="service_consulta_adeudo">Consulta de adeudo</string>
-    <string name="service_directorio">Directorio</string>
+
+    <string name="services_subtitle">Accede a nuestros servicios en línea</string>
+    <string name="service_predial_title">Pago del Impuesto Predial</string>
+    <string name="service_predial_button">Pagar</string>
+    <string name="service_whatsapp_title">Reportes WhatsApp</string>
+    <string name="service_whatsapp_button">Reportar</string>
+    <string name="service_tramites_title">Trámites y Servicios</string>
+    <string name="service_tramites_button">Consultar</string>
+    <string name="service_multas_transito_title">Multas de Tránsito</string>
+    <string name="service_multas_transito_button">Pagar</string>
+    <string name="service_multas_municipales_title">Multas Municipales</string>
+    <string name="service_multas_municipales_button">Pagar</string>
+    <string name="service_multas_federales_title">Multas Federales</string>
+    <string name="service_multas_federales_button">Pagar</string>
+    <string name="service_recibos_title">Verificación de Recibos</string>
+    <string name="service_recibos_button">Verificar</string>
+
+    <string name="upload_from_gallery">Subir desde galería</string>
 
 </resources>

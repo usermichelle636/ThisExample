@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.util.Base64;
@@ -21,13 +22,21 @@ import com.example.thisisexample.menu.MainActivity;
 import com.example.thisisexample.usersesion.SessionManager;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 
-import okhttp3.*;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.FormBody;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
 
 public class Photo extends AppCompatActivity {
 
     private static final int CAMERA_PERMISSION_CODE = 100;
     private static final int CAMERA_REQUEST = 1;
+    private static final int GALLERY_REQUEST = 2;
     private Bitmap photoBitmap;
 
     ImageView imgView;
@@ -41,6 +50,11 @@ public class Photo extends AppCompatActivity {
 
     public void onClick(View view) {
         checkCameraPermissionAndOpenCamera();
+    }
+
+    public void openGallery(View view) {
+        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        startActivityForResult(intent, GALLERY_REQUEST);
     }
 
     public void next(View view) {
@@ -156,6 +170,15 @@ public class Photo extends AppCompatActivity {
         if (requestCode == CAMERA_REQUEST && resultCode == RESULT_OK && data != null) {
             photoBitmap = (Bitmap) data.getExtras().get("data");
             imgView.setImageBitmap(photoBitmap);
+        } else if (requestCode == GALLERY_REQUEST && resultCode == RESULT_OK && data != null) {
+            Uri selectedImage = data.getData();
+            try {
+                photoBitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), selectedImage);
+                imgView.setImageBitmap(photoBitmap);
+            } catch (IOException e) {
+                e.printStackTrace();
+                Toast.makeText(this, "Error al cargar la imagen", Toast.LENGTH_SHORT).show();
+            }
         }
     }
 }

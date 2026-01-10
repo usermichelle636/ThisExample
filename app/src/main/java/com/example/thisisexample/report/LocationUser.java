@@ -62,25 +62,26 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
         initViews();
         loadAddressData();
 
-        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
-        mapFragment.getMapAsync(this);
-
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+        enableMyLocation();
     }
 
     @Override
     public void onMapReady(@NonNull GoogleMap googleMap) {
         mMap = googleMap;
-        enableMyLocation();
+        checkGpsStatus();
+    }
+
+    private void initMap() {
+        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
+        mapFragment.getMapAsync(this);
     }
 
     private void enableMyLocation() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
                 == PackageManager.PERMISSION_GRANTED) {
-            // Si tenemos el permiso, ahora verificamos el GPS.
-            checkGpsStatus();
+            initMap();
         } else {
-            // Si no tenemos permiso, lo solicitamos.
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
         }
     }
@@ -96,7 +97,6 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
         task.addOnSuccessListener(this, new OnSuccessListener<LocationSettingsResponse>() {
             @Override
             public void onSuccess(LocationSettingsResponse locationSettingsResponse) {
-                //obtener la ubicación.
                 requestCurrentLocation();
             }
         });
@@ -106,7 +106,6 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
             public void onFailure(@NonNull Exception e) {
                 if (e instanceof ResolvableApiException) {
                     try {
-                        //pedir al usuario que active el GPS.
                         ResolvableApiException resolvable = (ResolvableApiException) e;
                         resolvable.startResolutionForResult(LocationUser.this, GPS_REQUEST_CODE);
                     } catch (IntentSender.SendIntentException sendEx) {
@@ -117,7 +116,6 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
     }
 
     private void requestCurrentLocation() {
-        // Comprobación de seguridad para el permiso
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
@@ -135,7 +133,7 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
             public void onLocationResult(@NonNull LocationResult locationResult) {
                 Location lastLocation = locationResult.getLastLocation();
                 if (lastLocation != null) {
-                    userLocation = new LatLng(lastLocation.getLatitude(), lastLocation.getLongitude()); // Guardamos aquí
+                    userLocation = new LatLng(lastLocation.getLatitude(), lastLocation.getLongitude());
                     mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(userLocation, 15f));
                     stopLocationUpdates();
                 }
@@ -155,8 +153,7 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Permiso de ubicación concedido
-                enableMyLocation();
+                initMap();
             } else {
                 Toast.makeText(this, "Permiso de ubicación denegado.", Toast.LENGTH_SHORT).show();
             }
@@ -168,10 +165,8 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == GPS_REQUEST_CODE) {
             if (resultCode == RESULT_OK) {
-                // El usuario activó el GPS. obtenemos la ubicación.
                 requestCurrentLocation();
             } else {
-                // El usuario no activó el GPS.
                 Toast.makeText(this, "El GPS es necesario para mostrar la ubicación.", Toast.LENGTH_LONG).show();
             }
         }
@@ -229,12 +224,10 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
         String userPrefsName = Address_information.PREFS_NAME + "_" + currentUserEmail;
         SharedPreferences sharedPreferences = getSharedPreferences(userPrefsName, Context.MODE_PRIVATE);
 
-        // Leemos los datos guardados. Si no existen, el valor por defecto será un string vacío
         String savedColony = sharedPreferences.getString(Address_information.KEY_COLONY, "");
         String savedPostcode = sharedPreferences.getString(Address_information.KEY_POSTCODE, "");
         String savedStreet = sharedPreferences.getString(Address_information.KEY_STREET, "");
 
-        // Rellenamos los EditText
         etcolony.setText(savedColony);
         etpostcode.setText(savedPostcode);
         etstreet.setText(savedStreet);
