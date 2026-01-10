@@ -60,7 +60,7 @@
     <string name="footer_contact">Tel: 667 758 0101</string>
     <string name="footer_copyright">© 2024 Ayuntamiento de Culiacán</string>
 
-    <!-- Strings for Transparencia -->
+    <!-- Strings faltantes agregados en esta iteración -->
     <string name="title_transparencia">Transparencia</string>
     <string name="portal_transparencia">Portal de Transparencia</string>
     <string name="armonizacion_contable">Armonización Contable</string>
@@ -69,19 +69,14 @@
     <string name="cuenta_publica">Cuenta Pública</string>
     <string name="planeacion_evaluacion">Planeación y Evaluación</string>
     <string name="string_transparencia">Seleccione una opción para ver la información detallada.</string>
-    
+
     <string name="direccion_label">Ver y editar dirección</string>
 
-    <!-- Strings for Denuncia -->
-    <string name="denuncia_title">Módulo de Denuncia Ciudadana</string>
-    <string name="denuncia_subtitle">Selecciona el tipo de servicio que deseas reportar. Tu participación es fundamental para mejorar nuestra ciudad.</string>
-    <string name="denuncia_select_service">Tipo de Servicio</string>
     <string name="report">Realizar reporte</string>
-    <string name="selectOption">Seleccione una opción</string>
+    <string name="selectOption">Selecciona una opción</string>
     <string name="next">Siguiente</string>
 
     <string-array name="denuncia_options">
-        <item>Seleccione un campo</item>
         <item>Abastecimiento de agua potable (JAPAC)</item>
         <item>Drenaje sanitario</item>
         <item>Alcantarillado pluvial</item>
@@ -101,27 +96,26 @@
     <string name="altitude">Latitud</string>
     <string name="longitude">Longitud</string>
     <string name="btnCamera">Camara</string>
-    <string name="read_less">Leer menos</string>
-
-    <!-- Strings for Photo Activity -->
-    <string name="photo_title">Evidencia Fotográfica</string>
-    <string name="photo_subtitle">Toma una foto clara del problema que deseas reportar.</string>
-    <string name="take_picture">Tocar para abrir la cámara</string>
-    <string name="finish_report">Finalizar Reporte</string>
-
-    <!-- Strings for Services Activity -->
-    <string name="services_title">Portal de Servicios</string>
-    <string name="services_subtitle">Encuentra y gestiona trámites, pagos y consultas.</string>
-    <string name="services_category_tramites">Trámites y Requisitos</string>
-    <string name="service_predial">Consulta y Paga tu Predial</string>
-    <string name="service_japac">Recibo JAPAC</string>
-    <string name="service_licencias">Licencias de Construcción</string>
-    <string name="service_empresas">Apertura de Empresas (SARE)</string>
-    <string name="services_category_pagos">Pagos en Línea</string>
-    <string name="service_pago_predial">Pago de Impuesto Predial</string>
-    <string name="service_pago_multas">Pago de Multas de Tránsito</string>
+    <string name="finish">finalizar</string>
+    <string name="photo_title">Evidencia fotográfica</string>
+    <string name="photo_subtitle">Tome una foto como evidencia</string>
+    <string name="take_picture">Tomar foto</string>
+    <string name="finish_report">Finalizar reporte</string>
+    <string name="denuncia_title">Denuncia Ciudadana</string>
+    <string name="denuncia_subtitle">Seleccione el servicio que desea reportar</string>
+    <string name="denuncia_select_service">Seleccionar servicio</string>
+    <string name="services_title">Servicios</string>
+    <string name="services_subtitle">Seleccione una categoría para ver los servicios disponibles</string>
+    <string name="services_category_tramites">Trámites</string>
+    <string name="service_predial">Predial</string>
+    <string name="service_japac">JAPAC</string>
+    <string name="service_licencias">Licencias</string>
+    <string name="service_empresas">Empresas</string>
+    <string name="services_category_pagos">Pagos</string>
+    <string name="service_pago_predial">Pago de predial</string>
+    <string name="service_pago_multas">Pago de multas</string>
     <string name="services_category_consultas">Consultas</string>
-    <string name="service_consulta_adeudo">Consulta de Adeudo Vehicular</string>
-    <string name="service_directorio">Directorio de Funcionarios</string>
+    <string name="service_consulta_adeudo">Consulta de adeudo</string>
+    <string name="service_directorio">Directorio</string>
 
 </resources>

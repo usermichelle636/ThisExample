@@ -129,7 +129,7 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
             Intent intent = new Intent(context, MainActivity.class);
             MainActivity.isLoggedIn = true;
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            Toast.makeText(context, "login success", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, "inicio de sesion exitoso", Toast.LENGTH_SHORT).show();
             context.startActivity(intent);
 
         } else if (result != null && (result.trim().equalsIgnoreCase("register success"))) {

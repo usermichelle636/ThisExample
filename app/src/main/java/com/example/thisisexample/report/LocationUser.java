@@ -50,9 +50,9 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
 
     private final int LOCATION_PERMISSION_REQUEST_CODE = 1;
     private final int GPS_REQUEST_CODE = 2;
-
     private Button btnnext;
     private EditText etcolony, etpostcode, etstreet;
+    private LatLng userLocation;
 
 
     @Override
@@ -117,7 +117,7 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
     }
 
     private void requestCurrentLocation() {
-        // Comprobación de seguridad para el permiso (obligatoria)
+        // Comprobación de seguridad para el permiso
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
@@ -135,8 +135,8 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
             public void onLocationResult(@NonNull LocationResult locationResult) {
                 Location lastLocation = locationResult.getLastLocation();
                 if (lastLocation != null) {
-                    LatLng currentLatLng = new LatLng(lastLocation.getLatitude(), lastLocation.getLongitude());
-                    mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f));
+                    userLocation = new LatLng(lastLocation.getLatitude(), lastLocation.getLongitude()); // Guardamos aquí
+                    mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(userLocation, 15f));
                     stopLocationUpdates();
                 }
             }
@@ -155,7 +155,7 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Permiso de ubicación concedido, ahora verificamos el GPS.
+                // Permiso de ubicación concedido
                 enableMyLocation();
             } else {
                 Toast.makeText(this, "Permiso de ubicación denegado.", Toast.LENGTH_SHORT).show();
@@ -191,29 +191,52 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
     }
 
     public void Next(View view) {
+        String tipoDenuncia = getIntent().getStringExtra("tipo_denuncia");
+        String colonia = etcolony.getText().toString();
+        String cp = etpostcode.getText().toString();
+        String calle = etstreet.getText().toString();
+
+        double lat = 0;
+        double lon = 0;
+
+        if (userLocation != null) {
+            lat = userLocation.latitude;
+            lon = userLocation.longitude;
+        }
+
         Intent intent = new Intent(this, Photo.class);
+        intent.putExtra("tipo_denuncia", tipoDenuncia);
+        intent.putExtra("colonia", colonia);
+        intent.putExtra("cp", cp);
+        intent.putExtra("calle", calle);
+        intent.putExtra("lat", lat);
+        intent.putExtra("lon", lon);
         startActivity(intent);
     }
 
     private void loadAddressData() {
-        // Obtenemos una instancia de SessionManager para saber quién es el usuario actual
+        //SessionManager para saber quién es el usuario actual
         SessionManager sessionManager = new SessionManager(this);
         String currentUserEmail = sessionManager.getCurrentUserEmail();
 
-        // Si no hay ningún usuario logueado, no hacemos nada.
-        if (currentUserEmail != null) {
-            String userPrefsName = Address_information.PREFS_NAME + "_" + currentUserEmail;
-            SharedPreferences sharedPreferences = getSharedPreferences(userPrefsName, Context.MODE_PRIVATE);
-
-            // Leemos los datos guardados. Si no existen, el valor por defecto será un string vacío "".
-            String savedColony = sharedPreferences.getString(Address_information.KEY_COLONY, "");
-            String savedPostcode = sharedPreferences.getString(Address_information.KEY_POSTCODE, "");
-            String savedStreet = sharedPreferences.getString(Address_information.KEY_STREET, "");
-
-            // Rellenamos los EditText con los datos que acabamos de leer.
-            etcolony.setText(savedColony);
-            etpostcode.setText(savedPostcode);
-            etstreet.setText(savedStreet);
+        if (currentUserEmail == null) {
+            etcolony.setText("");
+            etpostcode.setText("");
+            etstreet.setText("");
+            return;
         }
+
+        String userPrefsName = Address_information.PREFS_NAME + "_" + currentUserEmail;
+        SharedPreferences sharedPreferences = getSharedPreferences(userPrefsName, Context.MODE_PRIVATE);
+
+        // Leemos los datos guardados. Si no existen, el valor por defecto será un string vacío
+        String savedColony = sharedPreferences.getString(Address_information.KEY_COLONY, "");
+        String savedPostcode = sharedPreferences.getString(Address_information.KEY_POSTCODE, "");
+        String savedStreet = sharedPreferences.getString(Address_information.KEY_STREET, "");
+
+        // Rellenamos los EditText
+        etcolony.setText(savedColony);
+        etpostcode.setText(savedPostcode);
+        etstreet.setText(savedStreet);
     }
 }
