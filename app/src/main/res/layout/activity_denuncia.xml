@@ -91,6 +91,14 @@
                         android:background="@drawable/border_background"
                         android:entries="@array/denuncia_options"/>
 
+                    <EditText
+                        android:id="@+id/etMultiLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ems="10"
+                        android:hint="@string/denuncia_description"
+                        android:gravity="start|top"
+                        android:inputType="textMultiLine" />
                     <Button
                         android:id="@+id/btnnext"
                         android:layout_width="match_parent"

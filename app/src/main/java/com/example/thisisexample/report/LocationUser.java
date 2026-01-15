@@ -187,6 +187,7 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
 
     public void Next(View view) {
         String tipoDenuncia = getIntent().getStringExtra("tipo_denuncia");
+        String descripcionDenuncia = getIntent().getStringExtra("descripcion_denuncia");
         String colonia = etcolony.getText().toString();
         String cp = etpostcode.getText().toString();
         String calle = etstreet.getText().toString();
@@ -201,6 +202,7 @@ public class LocationUser extends AppCompatActivity implements OnMapReadyCallbac
 
         Intent intent = new Intent(this, Photo.class);
         intent.putExtra("tipo_denuncia", tipoDenuncia);
+        intent.putExtra("descripcion_denuncia", descripcionDenuncia);
         intent.putExtra("colonia", colonia);
         intent.putExtra("cp", cp);
         intent.putExtra("calle", calle);

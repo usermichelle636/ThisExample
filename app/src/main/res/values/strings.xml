@@ -123,5 +123,6 @@
     <string name="service_recibos_button">Verificar</string>
 
     <string name="upload_from_gallery">Subir desde galería</string>
+    <string name="denuncia_description">Descripcion del problema</string>
 
 </resources>

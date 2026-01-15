@@ -32,8 +32,8 @@ public class BackgroundWorker extends AsyncTask<String, Void, String> {
     @Override
     protected String doInBackground(String... params) {
         String type = params[0];
-        String login_url = "http://192.168.1.7/mi_api/login.php";
-        String register_url = "http://192.168.1.7/mi_api/register.php";
+        String login_url = "http://192.168.1.6/mi_api/login.php";
+        String register_url = "http://192.168.1.6/mi_api/register.php";
         HttpURLConnection httpURLConnection = null;
         BufferedReader bufferedReader = null;
 
