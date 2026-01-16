@@ -77,7 +77,6 @@ public class Photo extends AppCompatActivity {
 
         //Recuperar datos acumulados de los Intents pasados por LocationUser
         String tipo = getIntent().getStringExtra("tipo_denuncia");
-        String descripcion = getIntent().getStringExtra("descripcion_denuncia");
         String col = getIntent().getStringExtra("colonia");
         String cp = getIntent().getStringExtra("cp");
         String calle = getIntent().getStringExtra("calle");
@@ -95,7 +94,6 @@ public class Photo extends AppCompatActivity {
         RequestBody formBody = new FormBody.Builder()
                 .add("email", emailUsuario)
                 .add("value", tipo != null ? tipo : "No especificado")
-                .add("description", descripcion != null ? descripcion : "")
                 .add("colony", col != null ? col : "")
                 .add("codepost", cp != null ? cp : "")
                 .add("street", calle != null ? calle : "")
@@ -105,7 +103,7 @@ public class Photo extends AppCompatActivity {
                 .build();
 
         Request request = new Request.Builder()
-                .url("http://192.168.1.6/mi_api/report.php")
+                .url("http://192.168.1.8/mi_api/report.php")
                 .post(formBody)
                 .build();
 

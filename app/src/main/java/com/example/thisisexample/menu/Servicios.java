@@ -19,7 +19,7 @@ public class Servicios extends AppCompatActivity {
     }
 
     private void setupServiceLinks() {
-        findViewById(R.id.button_predial).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/predial/"));
+        findViewById(R.id.button_predial).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/miclave"));
         findViewById(R.id.button_whatsapp).setOnClickListener(v -> openUrl("https://api.whatsapp.com/send?phone=526677580101"));
         findViewById(R.id.button_tramites).setOnClickListener(v -> openUrl("http://tramites.culiacan.gob.mx/consultatramites/site.aspx"));
         findViewById(R.id.button_multas_transito).setOnClickListener(v -> openUrl("https://pagos.culiacan.gob.mx/multas-transito"));
